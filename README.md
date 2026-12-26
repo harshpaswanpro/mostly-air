@@ -52,3 +52,5 @@ npm install && npm run build
 Every price, mould, duty and sales figure is my guess (`config.yml`). Safety approval, warranty costs, stock and the wish not to depend on one country are left out, and each of them could change the order. A real plan would start by taking one air fryer apart, weighing and measuring each part, and asking three local suppliers for a price.
 
 A practice project by Harsh Paswan. Not connected to any company.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
