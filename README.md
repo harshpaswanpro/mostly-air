@@ -1,5 +1,7 @@
 # Mostly air
 
+> **Which part of an air fryer should be made in India first?** The big, cheap shell. Choosing by payback saves ₹9.6 crore, against ₹7.4 crore for the dearest part first.
+
 A brand imports its air fryers, and every container carries mostly air. Now it wants to make them in India. It has two teams and two years, and nine parts to choose from. Which parts come first?
 
 **[Take the air fryer apart](https://harshpaswanpro.github.io/mostly-air/)**
