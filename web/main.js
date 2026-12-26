@@ -1,0 +1,48 @@
+import { $, calm, makeStage, makeSound, veil } from './stage.js'
+import { makeRocks, KEYS } from './rocks.js'
+import D from './data.json'
+import { RULES, future, play, byRule, unit } from './model.js'
+
+const C = D.config, SEEDS = [11, 4, 23], NAME = { dear: 'Dearest part first', easy: 'Cheapest mould first', bulky: 'Biggest part first', pay: 'Best payback, then stop' }, SHORT = { shell: 'Shell', basket: 'Basket', liner: 'Liner', carton: 'Box', handle: 'Handle', heater: 'Heater', motor: 'Motor', board: 'Board', cable: 'Cable' }, LOAD = 61200
+const st = makeStage($('gl'), 'fryer.jpg'), snd = makeSound($('sound')); let H = null, mode = 'intro', round = 0, now = null, rule = 'pay', freight = 'usual', show2 = null, clock = 0
+const tall = () => innerWidth < innerHeight, cr = x => `${x < 0 ? '−' : ''}₹${Math.abs(x / 100).toFixed(1)} crore`, load = l => l * C.month / LOAD, VIEW = { intro: () => tall() ? [[1.0, 2.4, 9.2], [.7, 1.2, -1], 58] : [[-.7, 2.05, 6.6], [-1.15, 1.9, -1], 56], play: () => tall() ? [[.35, 2.5, 9.0], [.35, .05, 0], 54] : [[-.35, 2.2, 6.3], [-.75, 1.78, -.4], 56], cmp: () => tall() ? [[.5, 2.7, 10.6], [.5, -.5, 0], 56] : [[1.2, 2.2, 7.4], [1.35, 1.12, -.6], 56] }
+const show = m => { for (const k of ['intro', 'play', 'cmp']) $(k).hidden = k !== m; $('fade').hidden = m !== 'intro'; st.pins([]) }, goto = (v, t = 1.6) => { mode = v; st.fly(...VIEW[v](), t, .1) }
+const paint = (row, picked = null) => { if (!H) return; for (const k of KEYS) H.state(k, row.here.includes(k) ? 'here' : row.busy.includes(k) ? 'work' : 'abroad'); H.stack(load(row.litres)); const P = H.parts; st.pins([...KEYS.map(k => ({ at: pinAt(k), html: tall() ? SHORT[k] : C.parts[k].name, cls: `tag ${row.here.includes(k) ? 'here' : row.busy.includes(k) ? 'work' : ''}`, go: picked?.includes(k) ? () => act(k) : null })), ...(mode === 'intro' ? [] : [{ at: [5.6, 3.75, -4.2], html: `${load(row.litres).toFixed(1)}<span>containers a month</span>`, cls: 'tag big' }])]); st.shadows() }
+const OFF = { shell: [-.2, -1.0], basket: [-.72, -.12], liner: [.78, 0], carton: [.1, -.85], handle: [.42, -.42], heater: [-.72, .05], motor: [-.5, .1], board: [.15, .42], cable: [.35, .5] }, pinAt = k => { const a = H.parts[k].at; return [a.x + OFF[k][0], a.y + OFF[k][1], a.z + .1] }
+
+// ---------- two years ----------
+function begin() { now = { f: future(C, SEEDS[round++ % SEEDS.length]), moves: [], shown: 0, res: null, wait: 0 }; H?.apart(1); H?.stack(9, true); show('play'); goto('play', mode === 'intro' ? 1.6 : .7); snd.room(.035, 260); step() }
+function step() { let i = 0; now.res = play(C, now.f, () => i < now.moves.length ? now.moves[i++] : undefined); now.run = true; clock = calm ? 9 : 0; panel() }
+const act = k => { if (!now?.res.ask || now.run) return; now.moves.push(k); snd.tone(k ? [330, 440] : [300, 240], 'triangle', .1, .1); step() }
+// months pass one by one until a team is free again
+function tick() { const n = now; if (n.shown < n.res.rows.length) { n.shown++; const r = n.res.rows[n.shown - 1], old = n.res.rows[n.shown - 2]; if (old && r.here.length > old.here.length) snd.good(); panel(); return } n.run = false; n.res.ask ? ask() : finish() }
+const last = () => now.res.rows[now.shown - 1] ?? { m: -1, money: -C.assembly.tool, litres: C.whole.litres, share: 0, here: [], busy: ['assembly'] }
+function panel() {
+  const r = last(); $('head').textContent = `Month ${r.m + 1} of ${C.months}`; $('nums').innerHTML = `<div class="${r.money < 0 ? 'bad' : ''}"><b>${cr(r.money)}</b><span>saved so far</span></div><div><b>${load(r.litres).toFixed(1)}</b><span>containers a month</span></div>`; $('end').innerHTML = ''; $('acts').innerHTML = ''; $('msg').textContent = !r.here.includes('assembly') ? 'First the team builds a small line, so that air fryers can be put together here.' : `Being developed now: ${r.busy.map(k => C.parts[k].name.toLowerCase()).join(' and ') || 'nothing'}.`; $('list').innerHTML = ''; paint(r)
+}
+function ask() {
+  const q = now.res, r = { ...last(), here: q.here, busy: q.busy.map(b => b[0]) }; $('head').textContent = `Month ${q.m + 1} of ${C.months}`; $('nums').querySelectorAll('b')[1].textContent = load(unit(C, now.f, q.here).litres).toFixed(1); $('msg').textContent = `A team is free. Which part should be made in India next?`
+  $('list').innerHTML = `<table><tr><th>Part</th><th>${tall() ? "Price" : "Price today"}</th><th>Space</th><th>Mould</th><th>Time</th></tr>${q.open.map(k => { const p = C.parts[k]; return `<tr><td><button data-k="${k}">${tall() ? SHORT[k] : p.name}</button></td><td>₹${p.buy}</td><td>${p.litres} L</td><td>₹${p.tool} lakh</td><td>${p.months} mo</td></tr>` }).join('')}</table>`; $('list').querySelectorAll('button').forEach(b => b.onclick = () => act(b.dataset.k)); $('acts').innerHTML = '<button id="rest">Leave the rest imported</button>'; $('rest').onclick = () => act(null); paint({ ...r, litres: unit(C, now.f, q.here).litres }, q.open); $('list').querySelector('button').focus({ preventScroll: true })
+}
+function finish() {
+  const q = now.res, x = Object.fromEntries(RULES.map(r => [r, byRule(C, now.f, r).money])), rows = [['You', q.money, 1], ...['pay', 'bulky', 'dear'].map(r => [NAME[r], x[r]])].sort((a, b) => b[1] - a[1]), best = q.money >= x.pay - 1; best ? snd.good() : snd.tone([392, 330])
+  $('head').textContent = 'Two years are over'; $('msg').textContent = best ? 'No rule did better. You looked at space and moulds, not only at the price.' : q.money > .95 * x.pay ? 'Very close to the best plan. You started with the parts that ship air.' : q.order.slice(0, 2).includes('board') || q.order.slice(0, 2).includes('motor') ? 'The board and the motor cost a lot, but they are small and already cheap to buy abroad. Making them here saves almost nothing.' : 'The shell, the liner and the basket fill the containers with air. The sooner they are made here, the longer they save.'; $('list').innerHTML = ''; $('end').innerHTML = `<p class="small">Saved in two years, after paying for the moulds</p><table>${rows.map(r => `<tr class="${r[2] ? 'me' : ''}"><td>${r[0]}</td><td>${cr(r[1])}</td></tr>`).join('')}</table>`
+  $('acts').innerHTML = '<button class="go" id="more">Compare four rules</button><button id="again">Another two years</button>'; $('more').onclick = compare; $('again').onclick = begin; $('more').focus({ preventScroll: true })
+}
+st.click = r => { if (!H || mode !== 'play' || !now?.res.ask || now.run) return; const k = H.pick(r); if (now.res.open.includes(k)) act(k) }; st.hover = r => { if (H) $('gl').style.cursor = mode === 'play' && now?.res?.ask && !now.run && now.res.open.includes(H.pick(r)) ? 'pointer' : '' }
+
+// ---------- four rules ----------
+const row = (r, q = freight) => D.table[`${r}-${q}`]
+function compare() { veil(() => { show('cmp'); H?.apart(1, true); goto('cmp', 0); snd.room(.03, 240); table() }) }
+function table() {
+  $('tabs').innerHTML = RULES.map(r => `<button data-r="${r}" aria-pressed="${r === rule}"><span>${NAME[r]}</span><b>${cr(row(r).money)}</b><span>saved in two years</span></button>`).join(''); $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { rule = b.dataset.r; table(); $('tabs').querySelector(`[data-r=${rule}]`).focus() })
+  const q = row(rule); $('say').textContent = { dear: 'The control board is the dearest part, so it seems right to start there. But it is small, and a local one costs about the same.', easy: 'Cheap moulds are quick wins, but the big parts come last and the containers stay full of air.', bulky: 'The shell, the basket and the liner go first. Most of the space, and much of the duty, is gone within a year.', pay: `Money saved until the end, for each month of a team. It stops when a part no longer pays: about ${Math.round(100 - q.share)}% of the cost is still imported.` }[rule]
+  $('knob').innerHTML = `<span>Sea freight</span>${Object.keys(D.freight).map(t => `<button data-t="${t}" aria-pressed="${t === freight}">${{ low: 'Half', usual: 'Usual', high: 'Three times' }[t]}</button>`).join('')}<button id="back">Play again</button>`; $('knob').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { freight = b.dataset.t; table(); $('knob').querySelector(`[data-t="${freight}"]`).focus() }); $('back').onclick = begin
+  const k = { ...C, freight: C.freight * D.freight[freight] }; show2 = byRule(k, future(k, null), rule).rows; clock = calm ? 14 : 0; H?.stack(9, true); film()
+}
+function film() { const m = Math.min(C.months - 1, Math.floor(clock)); paint(show2[m]); $('month').textContent = `Month ${m + 1}`; film.m = m }
+let f = 0; st.frame = (n, dt) => { if ($('info').open) return; if (mode === 'play' && now?.run) { clock += dt; if (clock > .42) { clock = calm ? 9 : 0; tick() } } if (mode === 'cmp' && show2 && !calm) { clock += dt * 2.2; if (clock > C.months + 5) clock = 0; if (Math.min(C.months - 1, Math.floor(clock)) !== film.m) film() } if (H && (H.frame(n, dt, calm) || ++f % 6 === 0)) st.shadows() }
+st.resized = () => { if (!H || !st.home) return; st.fly(...VIEW[mode](), 0, .1); if (mode === 'cmp') film() }
+$('start').onclick = begin; $('skip').onclick = compare; $('about').onclick = () => $('info').showModal(); $('shut').onclick = () => $('info').close(); st.free = .5
+document.fonts.load('700 40px Head').finally(() => { if (st.gl) { H = makeRocks(); H.apart(1, true); H.stack(9, true); H.frame(0, 0, true); st.scene(H.scene, { exposure: .95, bloom: .3, threshold: 1.05, vignette: .8 }) } st.start(); st.fly(...VIEW.intro(), 0, .25); if (H) { st.bake(H.scene, H.room, [0, 1.8, 1], .5); st.shadows() } })
+window.__go = { act, tick, all: () => { for (let i = 0; i < 40 && now.run; i++) tick() }, get now() { return now } }

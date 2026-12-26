@@ -1,0 +1,214 @@
+{
+ "table": {
+  "dear-low": {
+   "money": 612.0022205808322,
+   "low": 380.9605756274791,
+   "litres": 0.028125,
+   "share": 99.83613920960357,
+   "cost": 1876.4295446325646
+  },
+  "easy-low": {
+   "money": 574.1978129086151,
+   "low": 358.58148859256585,
+   "litres": 0.44375,
+   "share": 99.57319984847723,
+   "cost": 1878.39516217772
+  },
+  "bulky-low": {
+   "money": 722.5324723278972,
+   "low": 474.996603864295,
+   "litres": 0.0453125,
+   "share": 98.16771081221978,
+   "cost": 1877.131820148276
+  },
+  "pay-low": {
+   "money": 797.198546606252,
+   "low": 546.0160194516612,
+   "litres": 3.146875,
+   "share": 54.6621568833888,
+   "cost": 1883.9659821103078
+  },
+  "dear-usual": {
+   "money": 742.5162297088223,
+   "low": 468.04094470441953,
+   "litres": 0.028125,
+   "share": 99.83362531379305,
+   "cost": 1876.4789536538813
+  },
+  "easy-usual": {
+   "money": 672.3316785371204,
+   "low": 427.52994156027444,
+   "litres": 0.44375,
+   "share": 99.53958279602858,
+   "cost": 1879.2375961121884
+  },
+  "bulky-usual": {
+   "money": 883.7229872452158,
+   "low": 588.48454888555,
+   "litres": 0.0453125,
+   "share": 98.16433006279131,
+   "cost": 1877.2168020849513
+  },
+  "pay-usual": {
+   "money": 956.8552365022898,
+   "low": 649.3744981884277,
+   "litres": 3.128125,
+   "share": 54.52420502459713,
+   "cost": 1889.8139743242916
+  },
+  "dear-high": {
+   "money": 1264.5722662207822,
+   "low": 790.7351623647959,
+   "litres": 0.028125,
+   "share": 99.82360611886347,
+   "cost": 1876.6765897391485
+  },
+  "easy-high": {
+   "money": 1064.867141051142,
+   "low": 655.471643017286,
+   "litres": 0.44375,
+   "share": 99.41758956719316,
+   "cost": 1882.6073318500619
+  },
+  "bulky-high": {
+   "money": 1528.4850469144903,
+   "low": 954.4001732974767,
+   "litres": 0.0453125,
+   "share": 98.15085209682866,
+   "cost": 1877.556729831653
+  },
+  "pay-high": {
+   "money": 1583.4840356292034,
+   "low": 1013.3843662850961,
+   "litres": 2.1275,
+   "share": 61.35809549177513,
+   "cost": 1899.9689688402943
+  }
+ },
+ "order": {
+  "dear-low": [
+   "board",
+   "basket",
+   "shell",
+   "motor",
+   "liner",
+   "heater",
+   "handle",
+   "carton",
+   "cable"
+  ],
+  "easy-low": [
+   "carton",
+   "cable",
+   "heater",
+   "board",
+   "handle",
+   "motor",
+   "liner",
+   "basket",
+   "shell"
+  ],
+  "bulky-low": [
+   "shell",
+   "basket",
+   "liner",
+   "carton",
+   "motor",
+   "handle",
+   "heater",
+   "board",
+   "cable"
+  ],
+  "pay-low": [
+   "carton",
+   "shell",
+   "liner",
+   "cable",
+   "basket",
+   "handle"
+  ],
+  "dear-usual": [
+   "board",
+   "basket",
+   "shell",
+   "motor",
+   "liner",
+   "heater",
+   "handle",
+   "carton",
+   "cable"
+  ],
+  "easy-usual": [
+   "carton",
+   "cable",
+   "heater",
+   "board",
+   "handle",
+   "motor",
+   "liner",
+   "basket",
+   "shell"
+  ],
+  "bulky-usual": [
+   "shell",
+   "basket",
+   "liner",
+   "carton",
+   "motor",
+   "handle",
+   "heater",
+   "board",
+   "cable"
+  ],
+  "pay-usual": [
+   "carton",
+   "shell",
+   "liner",
+   "basket",
+   "cable",
+   "handle"
+  ],
+  "dear-high": [
+   "board",
+   "basket",
+   "shell",
+   "motor",
+   "liner",
+   "heater",
+   "handle",
+   "carton",
+   "cable"
+  ],
+  "easy-high": [
+   "carton",
+   "cable",
+   "heater",
+   "board",
+   "handle",
+   "motor",
+   "liner",
+   "basket",
+   "shell"
+  ],
+  "bulky-high": [
+   "shell",
+   "basket",
+   "liner",
+   "carton",
+   "motor",
+   "handle",
+   "heater",
+   "board",
+   "cable"
+  ],
+  "pay-high": [
+   "carton",
+   "shell",
+   "liner",
+   "basket",
+   "cable",
+   "handle",
+   "heater"
+  ]
+ }
+}

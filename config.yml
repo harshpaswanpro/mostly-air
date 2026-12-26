@@ -1,0 +1,24 @@
+# An air fryer that is imported today. Which parts should be made in India first?
+# Every number is my guess. Money in rupees for one air fryer unless a line says otherwise.
+month: 10000          # air fryers sold in a month
+months: 24
+teams: 2              # parts that can be developed at the same time
+whole: {price: 1960, duty: 0.20, litres: 55}   # finished and packed abroad: price, import duty, space in a container
+assembly: {local: 110, tool: 40, months: 3}    # a line to put it together here; needed before any part
+duty: 0.10            # import duty on parts
+gap: 1.25             # space lost between parts in a carton
+freight: 3.6          # rupees for a litre of container space
+bad: 25               # rupees a unit lost on rejects in the first 3 months of a new local part
+spread: {freight: 0.35, local: 0.08, demand: 0.2, delay: 0.25}
+runs: 400
+# import price, litres when packed as a part, price from a local supplier, tooling (lakh rupees), months to approve
+parts:
+  shell:   {name: Outer shell,       buy: 270, litres: 15,  local: 240, tool: 60, months: 5}
+  basket:  {name: Basket and pan,    buy: 330, litres: 7,   local: 325, tool: 38, months: 5}
+  liner:   {name: Steel liner,       buy: 165, litres: 5,   local: 150, tool: 22, months: 4}
+  carton:  {name: Printed box,       buy: 75,  litres: 2.5, local: 48,  tool: 1,  months: 1}
+  handle:  {name: Handle and window, buy: 105, litres: 1,   local: 100, tool: 14, months: 3}
+  heater:  {name: Heating coil,      buy: 125, litres: 0.8, local: 134, tool: 8,  months: 3}
+  motor:   {name: Motor and fan,     buy: 215, litres: 1.2, local: 246, tool: 14, months: 5}
+  board:   {name: Control board,     buy: 430, litres: 0.5, local: 468, tool: 12, months: 6}
+  cable:   {name: Cable and plug,    buy: 62,  litres: 0.5, local: 60,  tool: 1,  months: 2}
